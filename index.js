@@ -1,4 +1,4 @@
-// --- GLOBAL CRASH CATCHERS ---
+                                                                        // --- GLOBAL CRASH CATCHERS ---
 process.on('uncaughtException', (err) => {
     console.error('UNCAUGHT EXCEPTION CRASH:', err);
 });
@@ -243,3 +243,5 @@ server.listen(PORT, () => {
 // Discord Bot Client Setup
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] });
 client.login(process.env.DISCORD_BOT_TOKEN);
+// Serve Retrigger update files at the updater's expected path
+app.use('/retrigger', express.static(path.join(__dirname, 'public')));
